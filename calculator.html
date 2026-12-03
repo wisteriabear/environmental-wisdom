@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <title>Calculator | Environmental Wisdom</title>
+  </head>
+  <body>
+    <header>
+      <h1>Environmental Wisdom</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="posts.html">Posts</a>
+        <a href="calculator.html">Calculator</a>
+      </nav>
+    </header>
+
+    <main>
+      <article>
+        <h2>Flow and Loading Calculator</h2>
+
+        <label for="flow">Flow (MGD)</label>
+        <input type="number" id="flow" step="any" min="0" placeholder="e.g. 5">
+
+        <label for="conc">Concentration (mg/L)</label>
+        <input type="number" id="conc" step="any" min="0" placeholder="e.g. 200">
+
+        <button onclick="calculate()">Calculate</button>
+
+        <p id="result"></p>
+      </article>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Environmental Wisdom</p>
+    </footer>
+
+    <script>
+      function calculate() {
+        const flow = parseFloat(document.getElementById("flow").value);
+        const conc = parseFloat(document.getElementById("conc").value);
+        const result = document.getElementById("result");
+
+        if (isNaN(flow)) {
+          result.textContent = "Please enter a flow value.";
+          return;
+        }
+
+        const gpm = flow * 694.44;
+        let text = flow + " MGD = " + gpm.toFixed(1) + " gpm.";
+
+        if (!isNaN(conc)) {
+          const load = flow * conc * 8.34;
+          text += " Loading = " + load.toFixed(1) + " lb/day.";
+        }
+
+        result.textContent = text;
+      }
+    </script>
+  </body>
+</html>
