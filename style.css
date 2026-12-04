@@ -80,3 +80,8 @@ button {
 button:hover {
   background: #245530;
 }
+header p {
+  margin: 0.25rem 0 1rem;
+  color: #d8f0d2;
+  font-style: italic;
+}
