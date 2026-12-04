@@ -85,3 +85,19 @@ header p {
   color: #d8f0d2;
   font-style: italic;
 }
+dt {
+  font-weight: bold;
+  color: #2e6b3e;
+  margin-top: 1.25rem;
+  scroll-margin-top: 1rem;
+}
+
+dd {
+  margin: 0.25rem 0 0 0;
+}
+
+dt:target {
+  background: #e3f0de;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
